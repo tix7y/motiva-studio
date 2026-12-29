@@ -235,7 +235,7 @@ export default function HomePage() {
             <div className="compare-after">
               <div className="demo-site demo-after">
                 <div className="demo-site-nav"><span className="demo-logo">atelier<span>.</span></span><span>Коллекция　 О студии　 Контакты</span><span className="demo-nav-dot"/></div>
-                <div className="demo-site-body"><div><small>НОВАЯ КОЛЛЕКЦИЯ · 2026</small><h2>Форма<br/>и <i>материал.</i></h2><p>Предметы, в которых простота становится характером.</p><button>Смотреть коллекцию <ArrowUpRight size={14}/></button></div><div className="demo-product"><div className="product-arch"/><div className="product-vase"/></div></div>
+                <div className="demo-site-body"><div><small>НОВАЯ КОЛЛЕКЦИЯ · 2026</small><h2>Форма<br/>и <i>материал.</i></h2><p>Предметы, в которых простота становится характером.</p><button className={hoverOn ? 'is-hovered' : ''}>Смотреть коллекцию <ArrowUpRight size={14}/></button></div><div className="demo-product"><div className="product-arch"/><div className="product-vase"/></div></div>
               </div>
             </div>
             <div className="compare-before" style={{ clipPath: 'inset(0 ' + (100 - compare) + '% 0 0)' }}>
@@ -289,7 +289,7 @@ export default function HomePage() {
               <label className="field-label" htmlFor="site-url">Адрес сайта</label>
               <div className="url-field"><Globe2 size={17}/><input id="site-url" type="url" value={url} onChange={e => setUrl(e.target.value)} onKeyDown={e => e.key === 'Enter' && saveUrl()} placeholder="https://example.com"/><button className="button button-primary" disabled={busy || !url.trim()} onClick={saveUrl}>{busy ? 'Сохранение…' : 'Добавить сайт'} <ArrowUpRight size={15}/></button></div>
               <div className="url-hint"><ShieldCheck size={14}/> Поддерживается защищённое соединение HTTPS</div>
-              {url.trim() && <div className="analysis-card"><div className="analysis-icon"><ScanLine size={18}/></div><div><strong>Карточка сайта</strong><span>{url.trim()}</span><small>Адрес будет сохранён в твоих проектах</small></div><span className="analysis-state">Проверка адреса</span></div>}
+              {url.trim() && <div className="analysis-card"><div className="analysis-icon"><ScanLine size={18}/></div><div><strong>Карточка анализа</strong><span>{url.trim()}</span><small>Адрес будет сохранён в твоих проектах</small></div><span className="analysis-state">{url.trim().startsWith('https://') ? 'Готова к добавлению' : 'Нужен HTTPS'}</span></div>}
             </div> : <div className="source-content">
               <input ref={fileInput} className="visually-hidden" type="file" multiple accept=".html,.htm,.css,.js,.zip" onChange={e => e.target.files && acceptFiles(e.target.files)}/>
               <input ref={folderInput} className="visually-hidden" type="file" multiple onChange={e => e.target.files && acceptFiles(e.target.files)} {...({ webkitdirectory: '' } as unknown as import('react').InputHTMLAttributes<HTMLInputElement>)}/>
