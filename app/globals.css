@@ -428,3 +428,6 @@ svg { flex-shrink: 0; }
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; }
   .stack-card, .pattern-card, .button { transition: none !important; }
 }
+
+.desktop-nav-item:active, .mobile-tab:active, .source-tabs button:active, .filter-chip:active, .sheet-option:active, .settings-list > button:active, .settings-list > a:active, .preview-caption button:active, .back-link:active, .clear-files:active, .intro-skip:active, .google-button:active, .modal-close:active { transform: scale(var(--press-scale)) translateY(var(--press-y)); transition: transform var(--motion-press) var(--ease); }
+.demo-site-body button.is-hovered { background: #3f382f; }
