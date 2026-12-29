@@ -31,7 +31,7 @@ const patterns: Pattern[] = [
   { id: 'compare', name: 'Сравнение состояний', category: 'Предпросмотр', description: 'Интерактивное сравнение исходного и обновлённого интерфейса.', duration: '180 мс', use: 'Для проверки результата' },
 ]
 
-const ease = [0.22, 1, 0.36, 1] as const
+const ease: [number, number, number, number] = [0.22, 1, 0.36, 1]
 const formatBytes = (bytes: number) => {
   if (bytes < 1024) return bytes + ' Б'
   if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' КБ'
