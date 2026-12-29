@@ -8,7 +8,7 @@
   --secondary: #5e554a;
   --muted: #71675c;
   --accent: #b68a62;
-  --accent-hover: #9e734d;
+  --accent-hover: #9e734d;\n  --accent-text: #87603f;
   --accent-ink: #17120d;
   --hairline: rgba(31, 27, 22, .08);
   --hairline-strong: rgba(31, 27, 22, .14);
@@ -50,12 +50,12 @@ svg { flex-shrink: 0; }
 .desktop-nav-item i { position: absolute; bottom: -1px; left: 12px; right: 12px; height: 2px; border-radius: 2px 2px 0 0; background: var(--accent); }
 .topbar-right { display: flex; align-items: center; gap: 16px; }
 .secure-note { display: flex; align-items: center; gap: 7px; color: var(--muted); font-size: 11px; }
-.secure-note svg { color: var(--accent-hover); }
+.secure-note svg { color: var(--accent-text); }
 .avatar-button { width: 34px; height: 34px; border: 1px solid var(--hairline-strong); border-radius: 50%; background: var(--raised); color: var(--ink); font-size: 12px; }
 .button { min-height: 46px; padding: 0 18px; border: 1px solid transparent; border-radius: 9px; display: inline-flex; align-items: center; justify-content: center; gap: 9px; font-size: 12px; font-weight: 500; transition: color var(--motion-fast) var(--ease), background var(--motion-fast) var(--ease), border-color var(--motion-fast) var(--ease), transform var(--motion-press) var(--ease); }
 .button:active { transform: scale(var(--press-scale)) translateY(var(--press-y)); }
 .button-primary { background: var(--accent); color: var(--accent-ink); }
-.button-primary:hover { background: var(--accent-hover); color: #fff; }
+.button-primary:hover { background: var(--accent-hover); color: #130e0a; }
 .button-secondary { background: var(--surface); border-color: var(--hairline-strong); color: var(--ink); }
 .button-secondary:hover { background: var(--raised); border-color: rgba(31,27,22,.16); }
 .button-text { background: transparent; color: var(--secondary); padding-inline: 4px; }
