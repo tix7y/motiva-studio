@@ -79,7 +79,7 @@ export default function HomePage() {
   }, [supabase])
 
   useEffect(() => {
-    if (!supabase || !user) { setProjects([]); return }
+    if (!supabase || !user) return
     supabase.from('projects').select('id,name,source_type,status,created_at').order('created_at', { ascending: false })
       .then(({ data, error }) => { if (error) setMessage(error.message); else setProjects((data ?? []) as Project[]) })
   }, [supabase, user])
