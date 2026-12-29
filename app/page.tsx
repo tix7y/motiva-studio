@@ -3,12 +3,13 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import {
-  ArrowLeft, ArrowRight, ArrowUpRight, Check, ChevronDown, ChevronRight, CircleHelp,
-  Code2, FileArchive, FileCode2, FileText, Folder, FolderOpen, Globe2, Grid2X2,
-  Home, Layers3, LogOut, MousePointer2, Plus, ScanLine, Settings2, ShieldCheck,
-  SlidersHorizontal, Sparkle, Upload, UserRound, X
+  ArrowLeft, ArrowRight, ArrowUpRight, Check, ChevronDown, ChevronRight,
+  FileArchive, FileCode2, FileText, Folder, FolderOpen, Globe2, Grid2X2,
+  Home, Layers3, LogOut, MousePointer2, ScanLine, Settings2, ShieldCheck,
+  SlidersHorizontal, Upload, UserRound, X
 } from 'lucide-react'
 import { createClient } from '@/lib/supabase/client'
+import type { User } from '@supabase/supabase-js'
 
 type Tab = 'home' | 'catalog' | 'choose' | 'profile'
 type Project = { id: string; name: string; source_type: string; status: string; created_at: string }
@@ -40,7 +41,7 @@ const formatBytes = (bytes: number) => {
 export default function HomePage() {
   const [tab, setTab] = useState<Tab>('home')
   const [direction, setDirection] = useState(1)
-  const [user, setUser] = useState<any>(null)
+  const [user, setUser] = useState<User | null>(null)
   const [projects, setProjects] = useState<Project[]>([])
   const [url, setUrl] = useState('')
   const [files, setFiles] = useState<File[]>([])
@@ -62,7 +63,6 @@ export default function HomePage() {
   const [introOpen, setIntroOpen] = useState(false)
   const [introSeen, setIntroSeen] = useState(false)
   const [dragging, setDragging] = useState(false)
-  const [folderMode, setFolderMode] = useState(false)
   const fileInput = useRef<HTMLInputElement>(null)
   const folderInput = useRef<HTMLInputElement>(null)
   const reduceMotion = useReducedMotion()
@@ -332,13 +332,13 @@ export default function HomePage() {
       <motion.section className="bottom-sheet" role="dialog" aria-modal="true" drag="y" dragDirectionLock dragConstraints={{ top: 0, bottom: 0 }} dragElastic={{ top: 0, bottom: .35 }} onDragEnd={(_, info) => { if (info.offset.y > 110 || info.velocity.y > 650) setSheet(null) }} initial={{ y: '100%' }} animate={{ y: 0 }} exit={{ y: '100%' }} transition={{ duration: .26, ease }} onClick={e => e.stopPropagation()}>
         <div className="sheet-handle-wrap"><span className="sheet-handle"/></div>
         <div className="sheet-header"><div><span className="kicker">{sheet === 'filters' ? 'Каталог' : sheet === 'settings' ? 'Параметры' : 'Библиотека решений'}</span><h2>{sheet === 'filters' ? 'Фильтры каталога' : sheet === 'settings' ? 'Настройки движения' : selectedPattern.name}</h2></div><button className="icon-button" onClick={() => setSheet(null)} aria-label="Закрыть"><X size={18}/></button></div>
-        {sheet === 'filters' ? <div className="sheet-content"><p>Показывать паттерны по назначению.</p><div className="sheet-options">{categories.map(item => <button key={item} className={category === item ? 'sheet-option active' : 'sheet-option'} onClick={() => { setCategory(item); setSheet(null) }}>{item}{category === item && <Check size={16}/>}</button>)}</div></div> : sheet === 'settings' ? <div className="sheet-content"><p>Настрой движение интерфейса под свои предпочтения.</p><label className="switch-row"><span><strong>Переходы между экранами</strong><small>Направленное появление и исчезновение</small></span><input type="checkbox" checked={motionOn} onChange={e => setMotionOn(e.target.checked)}/><i/></label><label className="switch-row"><span><strong>Отклик при наведении</strong><small>Изменение состояния интерактивных элементов</small></span><input type="checkbox" checked={hoverOn} onChange={e => setHoverOn(e.target.checked)}/><i/></label></div> : <div className="sheet-content"><div className={'sheet-pattern-art art-' + selectedPattern.id}><div className="stack-visual-mark"><div/><div/><div/></div></div><p>{selectedPattern.description}</p><div className="pattern-detail"><span>Длительность</span><strong>{selectedPattern.duration}</strong></div><div className="pattern-detail"><span>Применение</span><strong>{selectedPattern.use}</strong></div><button className="button button-primary sheet-primary" onClick={() => { setSheet(null); setStudioOpen(true) }}>Открыть в предпросмотре <ArrowUpRight size={15}/></button></div>}
+        {sheet === 'filters' ? <div className="sheet-content"><p>Показывать паттерны по назначению.</p><div className="sheet-options">{categories.map(item => <button key={item} className={category === item ? 'sheet-option active' : 'sheet-option'} onClick={() => { setCategory(item); setSheet(null) }}>{item}{category === item && <Check size={16}/>}</button>)}</div></div> : sheet === 'settings' ? <div className="sheet-content"><p>Настрой движение интерфейса под свои предпочтения.</p><label className="switch-row"><span><strong>Переходы между экранами</strong><small>Направленное появление и исчезновение</small></span><input type="checkbox" checked={motionOn} onChange={e => setMotionOn(e.target.checked)}/><i/></label><label className="switch-row"><span><strong>Отклик при наведении</strong><small>Изменение состояния интерактивных элементов</small></span><input type="checkbox" checked={hoverOn} onChange={e => setHoverOn(e.target.checked)}/><i/></label></div> : <div className="sheet-content"><div className={'sheet-pattern-art art-' + selectedPattern.id}><div className="stack-visual-mark"><div/><div/><div/></div></motion.div><p>{selectedPattern.description}</p><div className="pattern-detail"><span>Длительность</span><strong>{selectedPattern.duration}</strong></div><div className="pattern-detail"><span>Применение</span><strong>{selectedPattern.use}</strong></div><button className="button button-primary sheet-primary" onClick={() => { setSheet(null); setStudioOpen(true) }}>Открыть в предпросмотре <ArrowUpRight size={15}/></button></div>}
       </motion.section>
     </motion.div>}</AnimatePresence>
 
     <AnimatePresence>{introOpen && <motion.div className="intro-overlay" initial={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: .32 }}>
       <button className="intro-skip" onClick={() => setIntroOpen(false)}>Пропустить <ArrowUpRight size={14}/></button>
-      <div className="intro-lockup"><motion.svg viewBox="0 0 100 100" className="intro-logo"><motion.path d="M15 78V22L50 56L85 22V78" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: .95, ease }}/></motion.svg><motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: .8, duration: .45, ease }}><span>Motiva</span><small>Пространство для движения интерфейсов</small></motion.div></div>
+      <div className="intro-lockup"><motion.svg layoutId="motiva-mark" viewBox="0 0 100 100" className="intro-logo"><motion.path d="M15 78V22L50 56L85 22V78" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: .95, ease }}/></motion.svg><motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: .8, duration: .45, ease }}><span>Motiva</span><small>Пространство для движения интерфейсов</small></motion.div></div>
       <motion.div className="intro-progress" initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ duration: 2.15, ease: 'linear' }} onAnimationComplete={() => setIntroOpen(false)}/>
     </motion.div>}</AnimatePresence>
 
