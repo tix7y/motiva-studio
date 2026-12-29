@@ -291,7 +291,7 @@ export default function HomePage() {
               {url.trim() && <div className="analysis-card"><div className="analysis-icon"><ScanLine size={18}/></div><div><strong>Карточка сайта</strong><span>{url.trim()}</span><small>Адрес будет сохранён в твоих проектах</small></div><span className="analysis-state">Проверка адреса</span></div>}
             </div> : <div className="source-content">
               <input ref={fileInput} className="visually-hidden" type="file" multiple accept=".html,.htm,.css,.js,.zip" onChange={e => e.target.files && acceptFiles(e.target.files)}/>
-              <input ref={folderInput} className="visually-hidden" type="file" multiple onChange={e => e.target.files && acceptFiles(e.target.files)} {...({ webkitdirectory: '' } as any)}/>
+              <input ref={folderInput} className="visually-hidden" type="file" multiple onChange={e => e.target.files && acceptFiles(e.target.files)} {...({ webkitdirectory: '' } as unknown as import('react').InputHTMLAttributes<HTMLInputElement>)}/>
               <div className={'drop-zone ' + (dragging ? 'is-dragging' : '')} onDragOver={e => { e.preventDefault(); setDragging(true) }} onDragLeave={() => setDragging(false)} onDrop={e => { e.preventDefault(); setDragging(false); acceptFiles(e.dataTransfer.files) }}>
                 <div className="drop-icon"><Upload size={21}/></div><strong>Перетащи файлы сюда</strong><span>HTML, CSS, JS или ZIP · можно выбрать несколько</span>
                 <div className="drop-actions"><button className="button button-secondary" onClick={() => fileInput.current?.click()}>Выбрать файлы</button><button className="button button-secondary" onClick={() => folderInput.current?.click()}>Выбрать папку</button></div>
