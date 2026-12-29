@@ -400,7 +400,7 @@ svg { flex-shrink: 0; }
   .mobile-tab { min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; border: 0; background: transparent; color: var(--muted); font-size: 9px; }
   .mobile-tab.active { color: var(--accent-hover); }
   .mobile-tab-icon { width: 42px; height: 28px; position: relative; display: grid; place-items: center; }
-  .mobile-tab-icon i { position: absolute; inset: 0; z-index: -1; border-radius: 20px; background: #efe5d9; }
+  .mobile-tab-icon i { position: absolute; inset: 0; z-index: 0; border-radius: 20px; background: #efe5d9; }\n.mobile-tab-icon svg { position: relative; z-index: 1; }
   .intro-skip { top: 17px; right: 17px; }
 }
 @media (max-width: 380px) {
